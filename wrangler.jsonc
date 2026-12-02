@@ -54,11 +54,6 @@
 			"migrations_dir": "drizzle"
 		}
 	],
-	"r2_buckets": [
-		{
-			"binding": "PRODUCT_FILES"
-		}
-	],
 	"triggers": {
 		"crons": ["0 0 * * 1", "*/5 * * * *"]
 	}
