@@ -51,6 +51,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
+			"database_name": "ryystore-db",
+			"database_id": 448c56b5-f142-401b-87a5-68b7b3f2733f",
 			"migrations_dir": "drizzle"
 		}
 	],
