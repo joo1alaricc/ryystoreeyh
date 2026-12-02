@@ -45,7 +45,7 @@ export const stores = sqliteTable(
       "payment_credential_source_store_id"
     ),
     paymentGateway: text("payment_gateway", {
-      enum: ["paypal", "stripe", "sepay"],
+      enum: ["paypal", "stripe", "sepay", "btzpay"],
     })
       .notNull()
       .default("paypal"),
@@ -408,7 +408,8 @@ export const orders = sqliteTable(
   paypalCaptureId: text("paypal_capture_id"),
   stripeCheckoutSessionId: text("stripe_checkout_session_id"),
   stripePaymentIntentId: text("stripe_payment_intent_id"),
-  gateway: text("gateway", { enum: ["paypal", "stripe", "sepay", "free", "lemonsqueezy", "polar", "paddle", "dodo"] }).notNull().default("paypal"),
+  btzpayTransactionId: text("btzpay_transaction_id"),
+  gateway: text("gateway", { enum: ["paypal", "stripe", "sepay", "btzpay", "free", "lemonsqueezy", "polar", "paddle", "dodo"] }).notNull().default("paypal"),
   variantId: text("variant_id"),
   variantName: text("variant_name"),
   source: text("source"),

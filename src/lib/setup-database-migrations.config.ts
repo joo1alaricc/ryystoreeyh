@@ -311,5 +311,19 @@ export const runtimeDatabaseMigrations: RuntimeDatabaseMigration[] = [
       "ALTER TABLE `stores` ADD `allowed_redirect_domains` text DEFAULT '[]' NOT NULL;",
       "ALTER TABLE `products` ADD `auto_redirect` integer DEFAULT true NOT NULL;"
     ]
+  },
+  {
+    "name": "0038_paypal_plans.sql",
+    "statements": [
+      "CREATE TABLE `paypal_plans` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`environment` text NOT NULL,\n\t`client_id` text NOT NULL,\n\t`signature` text NOT NULL,\n\t`paypal_product_id` text NOT NULL,\n\t`paypal_plan_id` text NOT NULL,\n\t`created_at` text NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade\n);",
+      "CREATE UNIQUE INDEX `paypal_plans_terms_idx` ON `paypal_plans` (`user_id`,`environment`,`client_id`,`signature`);"
+    ]
+  },
+  {
+    "name": "0039_btzpay.sql",
+    "statements": [
+      "ALTER TABLE `orders` ADD `btzpay_transaction_id` text;",
+      "CREATE INDEX `orders_btzpay_transaction_idx` ON `orders` (`btzpay_transaction_id`);"
+    ]
   }
 ];

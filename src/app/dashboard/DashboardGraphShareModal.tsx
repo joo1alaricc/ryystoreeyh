@@ -76,8 +76,8 @@ export function DashboardGraphShareModal({
     if (navigator.share && navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({
-          title: `${metric.label} on Paymug`,
-          text: `My ${metric.label} graph from Paymug`,
+          title: `${metric.label} on RYY STORE`,
+          text: `My ${metric.label} graph from RYY STORE`,
           files: [file],
         });
         return;
@@ -138,7 +138,7 @@ export function DashboardGraphShareModal({
             </div>
 
             <div className="flex items-center gap-3 text-3xl font-normal mx-auto mt-10">
-              <span>Paymug</span>
+              <span>RYY STORE</span>
               <span ref={iconRef} className="inline-flex" aria-hidden>
                 <AppIcon size={36} />
               </span>

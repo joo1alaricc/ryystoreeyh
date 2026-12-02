@@ -18,3 +18,10 @@ export interface SepayCredentialConfig {
   ipnSecret?: string;
   mode: PayPalMode;
 }
+
+export interface BtzpayCredentialConfig {
+  apiKey: string;
+  webhookSecret?: string;
+  fee?: number;
+  mode: PayPalMode;
+}

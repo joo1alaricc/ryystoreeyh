@@ -128,7 +128,7 @@ export async function sendEmailCampaign(
               ${storeName ? renderStoreHeader(storeName, store?.logoImageUrl) : ""}
               <div style="font-family:Arial,sans-serif;line-height:1.7;color:#27272f">${renderedContent}</div>
               ${renderPoweredByFooter(campaignDisclaimer)}
-              <img src="${trackingBaseUrl}/open/${deliveryId}" width="24" height="24" alt="Paymug" style="display:block;margin:16px auto 0;width:24px;height:24px">
+              <img src="${trackingBaseUrl}/open/${deliveryId}" width="24" height="24" alt="RYY STORE" style="display:block;margin:16px auto 0;width:24px;height:24px">
             </div>
           </div>
         </body>

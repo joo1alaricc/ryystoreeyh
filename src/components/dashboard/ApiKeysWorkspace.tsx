@@ -256,7 +256,7 @@ export function ApiKeysWorkspace() {
               <HugeiconsIcon icon={Key01Icon} className="mx-auto text-muted" size={30} aria-hidden />
               <h2 className="mt-3 text-sm font-semibold">No API keys yet</h2>
               <p className="mt-2 text-sm leading-5 text-muted">
-                Create a key to authenticate requests to the Paymug API.
+                Create a key to authenticate requests to the RYY STORE API.
               </p>
             </div>
           </div>

@@ -9,7 +9,7 @@ export function DashboardLogoMark() {
     <Link
       href="/dashboard"
       className="relative block h-7 w-7 pl-2"
-      aria-label="Paymug dashboard"
+      aria-label="RYY STORE dashboard"
     >
       <AppIcon size={36} />
     </Link>

@@ -19,22 +19,19 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Sell Digital Products With Your Own Payments | Paymug",
-    template: "%s · Paymug",
+    default: "RYY STORE | Aplikasi Premium Resmi Indonesia Harga Terjangkau",
+    template: "%s · RYY STORE",
   },
   description:
-    "Create a digital product storefront, accept PayPal or Stripe, sell subscriptions, automate delivery, licenses, email, discounts and affiliates with Paymug.",
-  applicationName: "Paymug",
+    "RYY STORE menjual aplikasi premium resmi di Indonesia dengan harga terjangkau. Bayar mudah dengan QRIS, akun langsung dikirim setelah pembayaran.",
+  applicationName: "RYY STORE",
   keywords: [
-    "sell digital products",
-    "digital product platform",
-    "sell downloads online",
-    "creator storefront",
-    "sell subscriptions online",
-    "PayPal digital products",
-    "Stripe digital products",
-    "digital product checkout",
-    "creator commerce platform",
+    "aplikasi premium",
+    "aplikasi premium murah",
+    "aplikasi premium resmi Indonesia",
+    "langganan premium",
+    "bayar QRIS",
+    "RYY STORE",
   ],
   category: "commerce",
   robots: {
@@ -44,25 +41,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Paymug",
-    title: "Sell Digital Products With Your Own Payments | Paymug",
+    siteName: "RYY STORE",
+    title: "RYY STORE | Aplikasi Premium Resmi Indonesia Harga Terjangkau",
     description:
-      "Launch a creator storefront, sell downloads and subscriptions, and keep control of your payment and customer relationships.",
-    images: [
-      {
-        url: "/og.png",
-        width: 1728,
-        height: 909,
-        alt: "Paymug — Sell digital products on your terms",
-      },
-    ],
+      "Aplikasi premium resmi dengan harga terjangkau. Bayar dengan QRIS, langsung aktif.",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Sell Digital Products With Your Own Payments | Paymug",
+    card: "summary",
+    title: "RYY STORE | Aplikasi Premium Resmi Indonesia Harga Terjangkau",
     description:
-      "Launch a creator storefront, sell downloads and subscriptions, and keep control of your payment and customer relationships.",
-    images: ["/og.png"],
+      "Aplikasi premium resmi dengan harga terjangkau. Bayar dengan QRIS, langsung aktif.",
   },
 };
 
@@ -72,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <CustomHeader />

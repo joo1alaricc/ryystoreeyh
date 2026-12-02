@@ -36,7 +36,7 @@ const updateStoreSchema = z.object({
     ),
   emailFrom: z.string().trim().email().or(z.literal("")),
   emailReplyTo: z.string().trim().email().or(z.literal("")),
-  currency: z.enum(["USD", "EUR", "GBP", "CAD", "AUD"]),
+  currency: z.enum(["IDR", "USD", "EUR", "GBP", "CAD", "AUD"]),
   transactionFeeType: z.enum(["fixed", "percentage"]),
   transactionFeeValue: z.number().int().min(0).max(1000000000),
 }).refine(

@@ -11,6 +11,7 @@ import { getGitHubCallbackUrlForHostname } from "./github-hostname.utils";
 import { getStoreById } from "./stores";
 import {
   getPayPalCredentials,
+  getBtzpayCredentials,
   getSepayCredentials,
   getStripeCredentials,
 } from "./payment-credentials";
@@ -51,6 +52,7 @@ export const getSetupChecklist = cache(
       stripeLive,
       sepaySandbox,
       sepayLive,
+      btzpayCredentials,
       github,
       products,
       sandboxPaidOrder,
@@ -65,6 +67,7 @@ export const getSetupChecklist = cache(
         getStripeCredentials(userId, "live", storeId),
         getSepayCredentials(userId, "sandbox", storeId),
         getSepayCredentials(userId, "live", storeId),
+        getBtzpayCredentials(userId, undefined, storeId),
         getGitHubConnection(userId, storeId),
         listProductSummariesByUser(userId, storeId, environment),
         // Only sandbox orders count; skip the query when scoped to live.
@@ -80,13 +83,17 @@ export const getSetupChecklist = cache(
     );
     const selectedProvider = activeStore?.paymentGateway || "paypal";
     const sandboxConnection =
-      selectedProvider === "sepay"
+      selectedProvider === "btzpay"
+        ? btzpayCredentials
+        : selectedProvider === "sepay"
         ? sepaySandbox
         : selectedProvider === "stripe"
           ? stripeSandbox
           : paypalSandbox;
     const liveConnection =
-      selectedProvider === "sepay"
+      selectedProvider === "btzpay"
+        ? btzpayCredentials
+        : selectedProvider === "sepay"
         ? sepayLive
         : selectedProvider === "stripe"
           ? stripeLive
@@ -100,13 +107,17 @@ export const getSetupChecklist = cache(
         : getPayPalWebhookStatus({ userId, mode: "live" }),
     ]);
     const sandboxWebhookReady =
-      selectedProvider === "sepay"
+      selectedProvider === "btzpay"
+        ? Boolean(btzpayCredentials?.webhookSecret)
+        : selectedProvider === "sepay"
         ? Boolean(sepaySandbox?.ipnSecret)
         : selectedProvider === "stripe"
           ? Boolean(stripeSandbox?.webhookSecret)
           : sandboxPayPalWebhook === "active";
     const liveWebhookReady =
-      selectedProvider === "sepay"
+      selectedProvider === "btzpay"
+        ? Boolean(btzpayCredentials?.webhookSecret)
+        : selectedProvider === "sepay"
         ? Boolean(sepayLive?.ipnSecret)
         : selectedProvider === "stripe"
           ? Boolean(stripeLive?.webhookSecret)

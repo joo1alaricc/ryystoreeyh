@@ -108,7 +108,7 @@ export async function createDashboardGraphShareImage({
 
   const icon = await loadDashboardGraphShareIcon(iconSvg);
   context.font = `400 30px ${fontFamily}`;
-  const brandLabel = "Paymug";
+  const brandLabel = "RYY STORE";
   const brandGap = 12;
   const iconSize = 36;
   const labelWidth = context.measureText(brandLabel).width;

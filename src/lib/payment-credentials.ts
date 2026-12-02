@@ -6,6 +6,7 @@ import { users as usersTable } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import type { PayPalMode } from "./types";
 import type {
+  BtzpayCredentialConfig,
   PayPalCredentialConfig,
   SepayCredentialConfig,
   StripeCredentialConfig,
@@ -45,6 +46,17 @@ const sepayEnvKeys = {
     ipnSecret: "SEPAY_LIVE_IPN_SECRET",
   },
 } as const;
+
+/** BTZPay uses one payment-method API key and a secret token for the callback URL. */
+const btzpayEnvKeys = {
+  apiKey: "BTZPAY_APIKEY",
+  webhookSecret: "BTZPAY_WEBHOOK_SECRET",
+  fee: "BTZPAY_FEE",
+} as const;
+
+export function getBtzpayRequiredEnvKeys(): string[] {
+  return [btzpayEnvKeys.apiKey, btzpayEnvKeys.webhookSecret];
+}
 
 export function getPayPalRequiredEnvKeys(mode: PayPalMode): string[] {
   return Object.values(paypalEnvKeys[mode]);
@@ -226,5 +238,48 @@ export async function getSepayEnvStatus(mode: PayPalMode): Promise<{
     missingEnvVars: configured
       .filter(([, ok]) => !ok)
       .map(([name]) => name),
+  };
+}
+
+export async function getBtzpayCredentials(
+  userId: string,
+  mode?: PayPalMode,
+  _storeId?: string
+): Promise<BtzpayCredentialConfig | undefined> {
+  const selectedMode = await resolvePayPalMode(userId, mode);
+  const [apiKey, webhookSecret, fee] = await Promise.all([
+    readEnvValue(btzpayEnvKeys.apiKey),
+    readEnvValue(btzpayEnvKeys.webhookSecret),
+    readEnvValue(btzpayEnvKeys.fee),
+  ]);
+  if (!apiKey) return undefined;
+  const parsedFee = fee === undefined ? NaN : Number(fee);
+  return {
+    apiKey,
+    webhookSecret,
+    fee: Number.isFinite(parsedFee) ? parsedFee : undefined,
+    mode: selectedMode,
+  };
+}
+
+export async function getBtzpayEnvStatus(): Promise<{
+  credentialsConfigured: boolean;
+  webhookSecretConfigured: boolean;
+  configuredEnvVars: string[];
+  missingEnvVars: string[];
+}> {
+  const [apiKey, webhookSecret] = await Promise.all([
+    readEnvValue(btzpayEnvKeys.apiKey),
+    readEnvValue(btzpayEnvKeys.webhookSecret),
+  ]);
+  const configured = [
+    [btzpayEnvKeys.apiKey, Boolean(apiKey)],
+    [btzpayEnvKeys.webhookSecret, Boolean(webhookSecret)],
+  ] as const;
+  return {
+    credentialsConfigured: Boolean(apiKey),
+    webhookSecretConfigured: Boolean(webhookSecret),
+    configuredEnvVars: configured.filter(([, ok]) => ok).map(([n]) => n),
+    missingEnvVars: configured.filter(([, ok]) => !ok).map(([n]) => n),
   };
 }

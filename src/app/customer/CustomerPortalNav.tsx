@@ -68,7 +68,7 @@ export function CustomerPortalNav({
           <Link
             href="/customer"
             className="flex min-w-0 items-center gap-2.5"
-            aria-label={`${branding?.storeName || "Paymug"} customer portal`}
+            aria-label={`${branding?.storeName || "RYY STORE"} customer portal`}
           >
             {branding?.storeLogoImageUrl ? (
               <img
@@ -80,7 +80,7 @@ export function CustomerPortalNav({
               <AppIcon size={36} />
             )}
             <span className="truncate text-base font-bold tracking-tight text-[#333]">
-              {branding?.storeName || "Paymug"}
+              {branding?.storeName || "RYY STORE"}
             </span>
           </Link>
         </div>
@@ -155,7 +155,7 @@ export function CustomerPortalNav({
           <Link
             href="/customer"
             className="flex min-w-0 items-center gap-2"
-            aria-label={`${branding?.storeName || "Paymug"} customer portal`}
+            aria-label={`${branding?.storeName || "RYY STORE"} customer portal`}
           >
             {branding?.storeLogoImageUrl ? (
               <img
@@ -167,7 +167,7 @@ export function CustomerPortalNav({
               <AppIcon size={32} />
             )}
             <span className="max-w-40 truncate text-sm font-bold tracking-tight">
-              {branding?.storeName || "Paymug"}
+              {branding?.storeName || "RYY STORE"}
             </span>
           </Link>
           <span className="max-w-44 truncate text-xs text-[#85859d]">

@@ -62,7 +62,7 @@ const createSchema = z.object({
   options: z.array(productOptionSchema).max(50).default([]),
   bundles: z.array(productBundleSchema).max(25).default([]),
   price: z.number().int().nonnegative(),
-  currency: z.string().length(3).default("USD"),
+  currency: z.string().length(3).default("IDR"),
   status: z.enum(["draft", "published"]).default("draft"),
   hideFromStorefront: z.boolean().default(false),
   deliveryContent: z.string().max(100000).optional(),

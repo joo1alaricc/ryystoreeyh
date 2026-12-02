@@ -43,12 +43,12 @@ export function renderPoweredByFooter(footer: string) {
           <table role="presentation" style="border-collapse:collapse">
             <tr>
               <td style="padding:0;vertical-align:middle;font-size:13px;font-weight:500;line-height:18px;color:#9999aa">
-                <a href="https://paymug.co" style="display:inline-block;color:#9999aa;text-decoration:none">
-                  Powered by <span style="font-weight:600;color:#555563">Paymug</span>
+                <a href="#" style="display:inline-block;color:#9999aa;text-decoration:none">
+                  Powered by <span style="font-weight:600;color:#555563">RYY STORE</span>
                 </a>
               </td>
               <td style="padding:0 0 0 4px;vertical-align:middle">
-                <a href="https://paymug.co" style="display:block;text-decoration:none">
+                <a href="#" style="display:block;text-decoration:none">
                   <img src="${paymugMark}" alt="" width="18" height="18" style="display:block;width:18px;height:18px;border-radius:4px">
                 </a>
               </td>
@@ -185,7 +185,7 @@ export function buildSetupTestEmail(
     eyebrow: "Email check",
     title: "Email delivery works",
     intro:
-      "This test message confirms Paymug can send transactional emails such as purchase confirmations from your installation.",
+      "This test message confirms RYY STORE can send transactional emails such as purchase confirmations from your installation.",
     rows: [{ label: "Sent", value: formatEmailDate() }],
   });
   return { to, subject: `${storeName} email delivery test`, ...layout };

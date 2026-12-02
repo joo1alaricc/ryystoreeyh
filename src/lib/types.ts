@@ -8,8 +8,8 @@ import type {
 import type { ProductVariantRecord } from "./product-variants";
 
 export type PayPalMode = "sandbox" | "live";
-export type PaymentGateway = "paypal" | "stripe" | "sepay";
-export type OrderGateway = "paypal" | "stripe" | "sepay" | "free" | "lemonsqueezy" | "polar" | "paddle" | "dodo";
+export type PaymentGateway = "paypal" | "stripe" | "sepay" | "btzpay";
+export type OrderGateway = "paypal" | "stripe" | "sepay" | "btzpay" | "free" | "lemonsqueezy" | "polar" | "paddle" | "dodo";
 export type AffiliateCommissionType = "percentage" | "fixed";
 export type AffiliateCommissionDuration = "one_time" | "recurring";
 export type AffiliateAttributionModel = "first_click" | "last_click";
@@ -257,6 +257,7 @@ export interface Order {
   paypalCaptureId?: string;
   stripeCheckoutSessionId?: string;
   stripePaymentIntentId?: string;
+  btzpayTransactionId?: string;
   gateway: OrderGateway;
   createdAt: string;
   paidAt?: string;

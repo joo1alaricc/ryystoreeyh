@@ -2,7 +2,7 @@ import type { PayPalMode } from "@/lib/types";
 import type { ReactNode } from "react";
 
 export interface PaymentProviderResponse {
-  provider: "paypal" | "stripe" | "sepay";
+  provider: "paypal" | "stripe" | "sepay" | "btzpay";
   error?: string;
 }
 
@@ -53,6 +53,11 @@ export interface StripeConnectionResponse {
 }
 
 export interface SepayConnectionCardProps {
+  mode: PayPalMode;
+  onStatusChange?(connected: boolean): void;
+}
+
+export interface BtzpayConnectionCardProps {
   mode: PayPalMode;
   onStatusChange?(connected: boolean): void;
 }

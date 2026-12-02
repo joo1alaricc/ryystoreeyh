@@ -10,6 +10,7 @@ import { cardClass } from "@/components/ui.styles";
 import { getSessionUser } from "@/lib/auth";
 import { findProductByPublicIdentifier, findUserById } from "@/lib/db";
 import {
+  getBtzpayCredentials,
   getPayPalCredentials,
   getSepayCredentials,
   getStripeCredentials,
@@ -151,6 +152,14 @@ export default async function BuyPage({ params, searchParams }: BuyPageProps) {
   const sepay =
     store.paymentGateway === "sepay"
       ? await getSepayCredentials(
+          product.userId,
+          product.environment,
+          product.storeId,
+        )
+      : undefined;
+  const btzpay =
+    store.paymentGateway === "btzpay"
+      ? await getBtzpayCredentials(
           product.userId,
           product.environment,
           product.storeId,
@@ -349,7 +358,8 @@ export default async function BuyPage({ params, searchParams }: BuyPageProps) {
                   paypalClientId={paypal?.clientId}
                   stripeEnabled={Boolean(stripe)}
                   sepayEnabled={Boolean(sepay)}
-                  mode={paypal?.mode || stripe?.mode || sepay?.mode || "sandbox"}
+                  btzpayEnabled={Boolean(btzpay)}
+                  mode={paypal?.mode || stripe?.mode || sepay?.mode || btzpay?.mode || "sandbox"}
                   currency={product.currency}
                   isSubscription={isSubscriptionProduct(product)}
                   trialDays={product.trialDays}

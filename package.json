@@ -1,8 +1,7 @@
 {
-  "name": "paymug-app",
+  "name": "ryystore",
   "version": "0.2.1",
   "private": true,
-  "packageManagerx": "npm@10.9.2",
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/generate-runtime-migrations.mjs && node scripts/write-paymug-build-info.mjs",

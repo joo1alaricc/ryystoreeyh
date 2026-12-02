@@ -429,7 +429,7 @@ const nestedFeatures: Record<string, DashboardFeatureConfig> = {
   "settings/api-keys": {
     key: "api-keys",
     title: "API keys",
-    description: "Manage credentials used to access the Paymug API.",
+    description: "Manage credentials used to access the RYY STORE API.",
     emptyTitle: "No API keys yet",
     emptyDescription:
       "API credentials you create will appear here with their last-used date.",

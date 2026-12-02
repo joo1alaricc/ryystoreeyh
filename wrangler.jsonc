@@ -8,7 +8,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "paymug-app",
+	"name": "ryystore",
 	"main": "custom-worker.ts",
 	"compatibility_date": "2026-07-29",
 	"compatibility_flags": [
@@ -35,7 +35,7 @@
 			// Self-reference service binding, the service name must match the worker name
 			// see https://opennext.js.org/cloudflare/caching
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "paymug-app"
+			"service": "ryystore"
 		}
 	],
 	"observability": {

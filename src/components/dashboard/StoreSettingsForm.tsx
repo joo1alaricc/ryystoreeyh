@@ -389,8 +389,8 @@ export function StoreSettingsForm({
           placeholder={emailFrom || "Same as store email"}
         />
         <p className="text-sm text-muted">
-          Emails are sent from the verified Paymug address. Customer replies
-          go here, while store alerts go to your Paymug account email.
+          Emails are sent from the verified RYY STORE address. Customer replies
+          go here, while store alerts go to your RYY STORE account email.
         </p>
         <Select
           label="Currency"
@@ -398,6 +398,7 @@ export function StoreSettingsForm({
           value={currency}
           onValueChange={setCurrency}
           options={[
+            { value: "IDR", label: "IDR (Rupiah)" },
             { value: "USD", label: "USD" },
             { value: "EUR", label: "EUR" },
             { value: "GBP", label: "GBP" },

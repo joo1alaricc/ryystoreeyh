@@ -73,7 +73,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
     );
   }
 
-  if (order.status === "pending" && order.gateway === "sepay") {
+  if (order.status === "pending" && (order.gateway === "sepay" || order.gateway === "btzpay")) {
     return (
       <Shell>
         <PendingConfirmationClient productName={order.productName} />

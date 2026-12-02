@@ -176,7 +176,7 @@ export default async function DashboardPage({
                 Connect a payment gateway to accept payments
               </p>
               <p className="mt-1 text-sm text-muted">
-                Buyers pay your account directly — Paymug never holds funds.
+                Buyers pay your account directly — RYY STORE never holds funds.
               </p>
             </div>
             <Link

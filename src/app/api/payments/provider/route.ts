@@ -12,7 +12,7 @@ export async function GET() {
 }
 
 const providerSchema = z.object({
-  provider: z.enum(["paypal", "stripe", "sepay"]),
+  provider: z.enum(["paypal", "stripe", "sepay", "btzpay"]),
 });
 
 export async function POST(request: Request) {

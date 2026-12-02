@@ -1,7 +1,7 @@
 /** Client-safe formatting helpers (no next/headers, no DB). */
 
 export function formatMoney(cents: number, currency = "USD"): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat(currency === "IDR" ? "id-ID" : "en-US", {
     style: "currency",
     currency,
   }).format(cents / 100);

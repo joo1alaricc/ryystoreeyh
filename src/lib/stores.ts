@@ -181,7 +181,7 @@ export async function createStore(
     abandonmentQuestion: undefined,
     abandonmentOptions: [],
     allowedRedirectDomains: [],
-    currency: "USD",
+    currency: "IDR",
     transactionFeeType: "fixed",
     transactionFeeValue: 0,
     isActive: true,

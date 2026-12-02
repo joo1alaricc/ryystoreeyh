@@ -32,6 +32,7 @@ export interface CheckoutClientProps {
   paypalClientId?: string;
   stripeEnabled: boolean;
   sepayEnabled?: boolean;
+  btzpayEnabled?: boolean;
   mode: "sandbox" | "live";
   currency: string;
   /** Recurring product subscription checkout. */

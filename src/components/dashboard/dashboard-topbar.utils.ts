@@ -24,7 +24,7 @@ const dashboardTitles: Record<string, string> = {
   "/dashboard/settings/api-keys": "API keys",
   "/dashboard/settings/webhooks": "Webhooks",
   "/dashboard/settings/webhooks/new": "Create webhook",
-  "/dashboard/settings/about": "About Paymug",
+  "/dashboard/settings/about": "About RYY STORE",
   "/dashboard/settings/store": "Store",
   "/dashboard/pages": "Pages"
 };

@@ -338,6 +338,7 @@ function rowToOrder(row: typeof ordersTable.$inferSelect): Order {
     paypalCaptureId: row.paypalCaptureId ?? undefined,
     stripeCheckoutSessionId: row.stripeCheckoutSessionId ?? undefined,
     stripePaymentIntentId: row.stripePaymentIntentId ?? undefined,
+    btzpayTransactionId: row.btzpayTransactionId ?? undefined,
     gateway: row.gateway,
     variantId: row.variantId ?? undefined,
     variantName: row.variantName ?? undefined,
@@ -1043,6 +1044,16 @@ export async function findOrderByPaypalOrderId(
   return row ? rowToOrder(row) : undefined;
 }
 
+export async function findOrderByBtzpayTransactionId(
+  transactionId: string
+): Promise<Order | undefined> {
+  const db = await getDb();
+  const row = await db.query.orders.findFirst({
+    where: eq(ordersTable.btzpayTransactionId, transactionId),
+  });
+  return row ? rowToOrder(row) : undefined;
+}
+
 export async function createOrder(order: Order): Promise<Order> {
   const db = await getDb();
   await db.insert(ordersTable).values({
@@ -1072,6 +1083,7 @@ export async function createOrder(order: Order): Promise<Order> {
     paypalCaptureId: order.paypalCaptureId ?? null,
     stripeCheckoutSessionId: order.stripeCheckoutSessionId ?? null,
     stripePaymentIntentId: order.stripePaymentIntentId ?? null,
+    btzpayTransactionId: order.btzpayTransactionId ?? null,
     gateway: order.gateway,
     variantId: order.variantId ?? null,
     variantName: order.variantName ?? null,
@@ -1137,6 +1149,9 @@ export async function updateOrder(
         : {}),
       ...(patch.stripePaymentIntentId !== undefined
         ? { stripePaymentIntentId: patch.stripePaymentIntentId ?? null }
+        : {}),
+      ...(patch.btzpayTransactionId !== undefined
+        ? { btzpayTransactionId: patch.btzpayTransactionId ?? null }
         : {}),
       ...(patch.gateway !== undefined ? { gateway: patch.gateway } : {}),
       ...(patch.paidAt !== undefined ? { paidAt: patch.paidAt ?? null } : {}),

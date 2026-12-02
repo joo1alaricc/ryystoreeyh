@@ -23,7 +23,7 @@ export function Logo({
       className={`inline-flex items-center gap-3 font-bold tracking-tight ${text} ${light ? "text-white" : "text-foreground"}`}
     >
       <AppIcon size={28} />
-      {typeof label === "string" ? label : label ?  "Paymug" : undefined}
+      {typeof label === "string" ? label : label ? "RYY STORE" : undefined}
     </Link>
   );
 }

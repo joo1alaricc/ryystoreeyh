@@ -6,6 +6,7 @@ import { Alert, Select, Spinner } from "@/components/ui";
 import { dashboardPageClass } from "@/components/dashboard/dashboard.styles";
 import type { PaymentProviderResponse } from "./page.types";
 import { PayPalConnectionCard } from "./PayPalConnectionCard";
+import { BtzpayConnectionCard } from "./BtzpayConnectionCard";
 import { SepayConnectionCard } from "./SepayConnectionCard";
 import { StripeConnectionCard } from "./StripeConnectionCard";
 import { PaymentSetupSection } from "./PaymentSetupSection";
@@ -18,6 +19,7 @@ const providerLabels: Record<PaymentProviderResponse["provider"], string> = {
   paypal: "PayPal",
   stripe: "Stripe",
   sepay: "SePay",
+  btzpay: "BTZPay (QRIS)",
 };
 
 export default function PaymentsPage() {
@@ -56,6 +58,14 @@ export default function PaymentsPage() {
     [setProviderStatus]
   );
 
+  const onBtzpaySandboxStatusChange = useCallback(
+    (connected: boolean) => setProviderStatus("btzpay-sandbox", connected),
+    [setProviderStatus]
+  );
+  const onBtzpayLiveStatusChange = useCallback(
+    (connected: boolean) => setProviderStatus("btzpay-live", connected),
+    [setProviderStatus]
+  );
   const onSepaySandboxStatusChange = useCallback(
     (connected: boolean) => setProviderStatus("sepay-sandbox", connected),
     [setProviderStatus]
@@ -189,6 +199,7 @@ export default function PaymentsPage() {
             }
             disabled={saving}
             options={[
+              { value: "btzpay", label: "BTZPay (QRIS)" },
               { value: "paypal", label: "PayPal" },
               { value: "stripe", label: "Stripe" },
               { value: "sepay", label: "SePay (VND)" },
@@ -221,6 +232,11 @@ export default function PaymentsPage() {
               mode="sandbox"
               onStatusChange={onPayPalSandboxStatusChange}
             />
+          ) : provider === "btzpay" ? (
+            <BtzpayConnectionCard
+              mode="sandbox"
+              onStatusChange={onBtzpaySandboxStatusChange}
+            />
           ) : provider === "sepay" ? (
             <SepayConnectionCard
               mode="sandbox"
@@ -244,6 +260,11 @@ export default function PaymentsPage() {
             <PayPalConnectionCard
               mode="live"
               onStatusChange={onPayPalLiveStatusChange}
+            />
+          ) : provider === "btzpay" ? (
+            <BtzpayConnectionCard
+              mode="live"
+              onStatusChange={onBtzpayLiveStatusChange}
             />
           ) : provider === "sepay" ? (
             <SepayConnectionCard
